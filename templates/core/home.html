@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}ZEVANO — Raqamli tajribalar{% endblock %}
+{% block content %}
+<section class="hero section-pad">
+  <div class="hero-copy">
+    <div class="eyebrow reveal"><span class="status-dot"></span> MUSTAQIL RAQAMLI STUDIYA <span class="eyebrow-line"></span> 2026</div>
+    <h1 class="hero-title"><span>G‘oyalarni</span><span class="outline-word">jonlantiramiz</span><span>va <em>his qildiramiz.</em></span></h1>
+    <p class="hero-lead reveal">Biz dadil dizayn, jonli animatsiya va zamonaviy texnologiyalar yordamida unutilmas raqamli tajribalar yaratamiz.</p>
+    <div class="hero-actions reveal"><a class="btn btn-primary magnetic" href="{% url 'work' %}">Loyihalarni ko‘rish <span>↗</span></a><a class="text-link" href="{% url 'about' %}">Biz haqimizda <span>↗</span></a></div>
+    <div class="hero-meta reveal"><span>DIZAYN / DASTURLASH / ANIMATSIYA</span><span>PASTGA SURING ↓</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="visual-grid"></div><div class="orb-halo"></div>
+    <canvas id="hero-canvas" aria-label="Sichqoncha yoki barmoq bilan boshqariladigan 3D shar"></canvas>
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="visual-label label-top">SHAHOBCHA 001 <span>HARAKATDAGI SHAKL</span></div>
+    <div class="visual-label label-bottom">3D / BOSHQARILADI <span>AYLANTIRIB KO‘RING</span></div>
+    <div class="crosshair crosshair-a">+</div><div class="crosshair crosshair-b">+</div>
+    <div class="orb-control-panel" aria-label="Shar boshqaruvi">
+      <span class="orb-hint">SHARNI BOSHQARING</span>
+      <div class="orb-control-buttons">
+        <button type="button" class="orb-control active" id="orb-auto" aria-pressed="true">Avto aylanish: yoqilgan</button>
+        <button type="button" class="orb-control" id="orb-reset">Qayta tiklash ↺</button>
+      </div>
+      <span class="orb-drag-hint">Sichqoncha yoki barmoq bilan sudrang</span>
+    </div>
+  </div>
+  <div class="hero-index">01<span>/</span>04</div>
+</section>
+<section class="ticker" aria-label="Studiya yo‘nalishlari"><div class="ticker-track"><span>IJODIY DASTURLASH ✳</span><span>INTERAKTIV OLAMLAR ✳</span><span>VIZUAL HIKOYA ✳</span><span>RAQAMLI MAHORAT ✳</span><span>IJODIY DASTURLASH ✳</span><span>INTERAKTIV OLAMLAR ✳</span></div></section>
+<section class="intro section-pad">
+  <div class="section-kicker reveal">[ 01 — YONDASHUVIMIZ ]</div>
+  <div class="intro-content"><h2 class="reveal">Shunchaki sayt emas.<br><span>Yodda qoladigan tajriba.</span></h2><div class="intro-aside reveal"><p>Har bir detalning o‘z vazifasi bor. Har bir harakat o‘z ritmiga ega. Biz dizayn va texnologiyani uyg‘unlashtirib, sodda, qulay va esda qolarli raqamli muhit yaratamiz.</p><a class="arrow-link" href="{% url 'about' %}">Biz haqimizda <b>↗</b></a></div></div>
+</section>
+<section class="feature-section section-pad">
+  <div class="section-heading reveal"><div class="section-kicker">[ 02 — XIZMATLAR ]</div><span>UCHTA ASOSIY YO‘NALISH</span></div>
+  <div class="feature-grid">
+    <article class="feature-card reveal"><div class="feature-number">01 /</div><div class="feature-icon icon-geometry"><i></i><b></b></div><h3>Raqamli dizayn</h3><p>Murakkab narsalarni ham tushunarli va chiroyli ko‘rsatadigan o‘ziga xos dizayn tizimlari.</p><a href="{% url 'work' %}" aria-label="Raqamli dizayn loyihalarini ko‘rish">Ko‘rish <span>↗</span></a></article>
+    <article class="feature-card reveal"><div class="feature-number">02 /</div><div class="feature-icon icon-rings"><i></i><b></b></div><h3>Harakat va 3D</h3><p>Saytga jon bag‘ishlaydigan animatsiyalar, uch o‘lchamli shakllar va interaktiv boshqaruv.</p><a href="{% url 'work' %}" aria-label="3D va animatsiya loyihalarini ko‘rish">Ko‘rish <span>↗</span></a></article>
+    <article class="feature-card reveal"><div class="feature-number">03 /</div><div class="feature-icon icon-cube"><i></i><b></b></div><h3>Dasturlash</h3><p>Kompyuter va telefonlarda tez, qulay hamda barqaror ishlaydigan veb-saytlar.</p><a href="{% url 'work' %}" aria-label="Dasturlash loyihalarini ko‘rish">Ko‘rish <span>↗</span></a></article>
+  </div>
+</section>
+<section class="manifesto section-pad"><div class="manifesto-bg">Z</div><div class="section-kicker reveal">[ 03 — QARASHIMIZ ]</div><h2 class="manifesto-text reveal">Mazmunli <span>yarating.</span><br>Unutilmas <span class="serif">bo‘ling.</span></h2><div class="manifesto-foot reveal"><span>KAMROQ SHOVQIN. KO‘PROQ MA’NO.</span><a class="btn btn-light" href="{% url 'contact' %}">Loyihangiz bormi? <span>↗</span></a></div></section>
+<section class="closing section-pad"><div class="section-kicker reveal">[ 04 — KEYINGI QADAM ]</div><div class="closing-row"><h2 class="reveal">Yaxshi g‘oya<br><em>bormi?</em></h2><a class="circle-link magnetic reveal" href="{% url 'contact' %}"><span>KELING,<br>BIRGA<br>YARATAMIZ</span><b>↗</b></a></div></section>
+{% endblock %}

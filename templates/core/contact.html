@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Bog‘lanish — ZEVANO{% endblock %}
+{% block content %}
+<section class="page-hero section-pad contact-hero"><div class="eyebrow reveal"><span class="status-dot"></span> KELING, SUHBATLASHAMIZ</div><h1 class="page-title reveal">Birgalikda<br><em>nimadir yarataylik.</em></h1><p class="page-lead reveal">G‘oyangiz, savolingiz yoki taklifingiz bormi? Xabar qoldiring. Sizni eshitishdan mamnun bo‘lamiz.</p></section>
+<section class="contact-layout section-pad"><div class="contact-info reveal"><span class="section-kicker">[ BOG‘LANISH ]</span><h2>Yaxshi ishlar<br>oddiy bir<br><em>xat bilan boshlanadi.</em></h2><p>G‘oyangiz haqida qisqacha yozing, qolganini birgalikda muhokama qilamiz.</p><div class="contact-note"><span>IJTIMOIY TARMOQLAR</span><div class="social-links"><a href="https://t.me/Jamoldinov4x" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://www.instagram.com/jamolldinov.ai/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div><div class="contact-note"><span>ISHLAB CHIQUVCHI</span><b>Azimjon Jamoldinov</b></div></div>
+{% if contact_form_enabled %}
+<form class="contact-form reveal" method="post" novalidate>{% csrf_token %}
+  {% for field in form %}<div class="form-field {% if field.errors %}has-error{% endif %}"><label for="{{ field.id_for_label }}">{% if field.name == "name" %}Ismingiz{% elif field.name == "email" %}Elektron pochtangiz{% elif field.name == "project_type" %}Loyiha turi{% else %}Xabaringiz{% endif %}</label>{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+  <button class="btn btn-primary submit-btn" type="submit">Xabarni yuborish <span>↗</span></button>
+  <p class="form-footnote">Ma’lumotlaringiz faqat murojaatingizga javob berish uchun ishlatiladi.</p>
+</form>
+{% else %}
+<div class="contact-form contact-fallback reveal"><span class="section-kicker">[ HOZIRCHA ]</span><h3>To‘g‘ridan-to‘g‘ri yozing.</h3><p>Onlayn murojaatlarni saqlash uchun doimiy ma’lumotlar bazasi hali ulanmagan. Telegram orqali bog‘lanishingiz mumkin.</p><a class="btn btn-primary" href="https://t.me/Jamoldinov4x" target="_blank" rel="noopener noreferrer">Telegram’da yozish <span>↗</span></a></div>
+{% endif %}
+</section>
+{% endblock %}

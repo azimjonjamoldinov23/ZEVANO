@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <meta name="description" content="ZEVANO — dizayn, harakat va texnologiya uyg‘unligidagi raqamli tajribalar.">
+  <title>{% block title %}ZEVANO — Raqamli tajribalar{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+  <script defer src="{% static 'core/js/main.js' %}"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="page-wipe" aria-hidden="true"><span>ZEVANO</span></div>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}" aria-label="ZEVANO bosh sahifa"><span class="brand-mark">Z</span><span>ZEVANO<span class="brand-dot">.</span></span></a>
+    <button class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav" aria-label="Asosiy menyu">
+      <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Bosh sahifa</a>
+      <a href="{% url 'work' %}" class="{% if request.resolver_match.url_name == 'work' %}active{% endif %}">Loyihalar</a>
+      <a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">Biz haqimizda</a>
+      <a class="nav-cta" href="{% url 'contact' %}">Bog‘lanish <span>↗</span></a>
+    </nav>
+  </header>
+  <main id="main">
+    {% if messages %}<div class="toast-stack">{% for message in messages %}<div class="toast">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="footer-top">
+      <a class="brand" href="{% url 'home' %}"><span class="brand-mark">Z</span><span>ZEVANO<span class="brand-dot">.</span></span></a>
+      <p>Raqamli olamga yangi nigoh.</p>
+      <a class="back-top" href="#main">Yuqoriga qaytish ↑</a>
+    </div>
+    <div class="creator-line">
+      <span>Loyiha muallifi va ishlab chiquvchi</span>
+      <strong>Azimjon Jamoldinov</strong>
+      <div class="social-links">
+        <a href="https://t.me/Jamoldinov4x" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram ↗</a>
+        <a href="https://www.instagram.com/jamolldinov.ai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© {% now "Y" %} ZEVANO</span><span>DIZAYN · ANIMATSIYA · DASTURLASH</span><a href="{% url 'contact' %}">BOG‘LANISH ↗</a></div>
+  </footer>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
